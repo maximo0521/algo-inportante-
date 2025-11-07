@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Una pregunta importante</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe6e6, #ffcccc);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 500px;
+        }
+        
+        h1 {
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+        
+        .buttons {
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        .btn-si {
+            background: #ff9999;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .btn-no {
+            background: #cccccc;
+            color: white;
+            position: relative;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .hearts {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff0f5;
+            border-radius: 10px;
+            border: 2px solid #ff9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts">💕💖💕</div>
+        <h1>¿Quieres ser mi novia? 💕</h1>
+        <p>Desde que te conocí, mi vida es más feliz...</p>
+        
+        <div class="buttons">
+            <button class="btn btn-si" onclick="mostrarMensaje()">¡SÍ! 💖</button>
+            <button class="btn btn-no" id="btnNo" onmouseover="moverBoton()">No 😢</button>
+        </div>
+        
+        <div class="hidden-message" id="mensaje">
+            <h2>¡FELICIDADES! 💖</h2>
+            <p>¡Eres la persona más especial del mundo!<br>
+            Prometo hacerte muy feliz 💕<br>
+            ¡TE QUIERO MUCHO!</p>
+            <div class="hearts">💖💕💖💕💖</div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            document.getElementById('mensaje').style.display = 'block';
+            document.querySelector('.buttons').style.display = 'none';
+            document.querySelector('p').style.display = 'none';
+            
+            // Efecto de corazones
+            let hearts = document.querySelector('.hearts');
+            hearts.innerHTML = '💖'.repeat(10);
+        }
+        
+        function moverBoton() {
+            const btn = document.getElementById('btnNo');
+            const x = Math.random() * (window.innerWidth - 200);
+            const y = Math.random() * (window.innerHeight - 100);
+            
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            // Mensajes persuasivos
+            const mensajes = [
+                "¿Estás segura? 🥺",
+                "Piénsalo bien... 💕",
+                "¡Te prometo ser el mejor!",
+                "Dale una oportunidad al amor 💖"
+            ];
+            const mensaje = mensajes[Math.floor(Math.random() * mensajes.length)];
+            btn.textContent = mensaje;
+        }
+    </script>
+</body>
+</html>
